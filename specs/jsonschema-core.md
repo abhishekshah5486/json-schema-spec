@@ -1392,7 +1392,7 @@ Each embedded Schema Resource MUST be treated as an individual Schema Resource,
 following standard schema loading and processing requirements, including
 determining keyword support.
 
-#### Bundling
+#### Bundling {#bundling}
 
 The bundling process for creating a Compound Schema Document is defined as
 taking references (such as `$ref`) to an external Schema Resource and embedding
@@ -2292,26 +2292,8 @@ actions are compliant with this specification.
 
 ### Bundling schema resources into a single document
 
-A set of schema resources intended for use together can be organized with each
-in its own schema document, all in the same schema document, or any granularity
-of document grouping in between.
-
-Numerous tools exist to perform various sorts of reference removal. A common
-case of this is producing a single file where all references can be resolved
-within that file. This is typically done to simplify distribution, or to
-simplify coding so that various invocations of JSON Schema libraries do not have
-to keep track of and load a large number of resources.
-
-This transformation can be safely and reversibly done as long as all static
-references (e.g. `$ref`) use IRI references that resolve to IRIs using the
-canonical resource IRI as the base, and all schema resources have an
-absolute IRI as the `$id` in their root schema.
-
-With these conditions met, each external resource can be copied under `$defs`,
-without breaking any references among the resources' schema objects, and without
-changing any aspect of validation or annotation results. The names of the
-schemas under `$defs` do not affect behavior, assuming they are each unique, as
-they do not appear in the canonical IRIs for the embedded resources.
+Bundling a set of schema resources into a single Compound Schema Document is
+described in [Bundling](#bundling).
 
 ### Reference removal is not always safe
 
